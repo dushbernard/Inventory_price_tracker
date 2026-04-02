@@ -8,11 +8,11 @@
     <div class="sidebar">
 <h2>Inventory System</h2>
 <ul>
-<li><a href="../index.php">Dashboard</a></li>
-<li><a href="../pages/add_product.php">Add Product</a></li>
-<li><a href="../pages/view_product.php">View Inventory</a></li>
-<li><a href="../pages/price_history.php">Price History</a></li>
-<li><a href="../logout.php">Logout</a></li>
+<li><a href="/inventory_price_tracker/index.php">Dashboard</a></li>
+<li><a href="/inventory_price_tracker/pages/add_product.php">Add Product</a></li>
+<li><a href="/inventory_price_tracker/pages/view_product.php">View Inventory</a></li>
+<li><a href="/inventory_price_tracker/pages/price_history.php">Price History</a></li>
+<li><a href="/inventory_price_tracker/logout.php">Logout</a></li>
 </ul>
 </div>
 </body>
