@@ -32,9 +32,10 @@ $low_stock = $conn->query("SELECT * FROM products WHERE quantity < 5");
 <head>
     <title>Inventory Dashboard</title>
     <link rel="stylesheet" href="assets/login.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        const ctx = document.getElementById('categoryChart');
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="inventoryChart"></canvas>
+        /*const ctx = document.getElementById('categoryChart');
 
         new Chart(ctx, {
             type:'bar',
@@ -48,7 +49,23 @@ $low_stock = $conn->query("SELECT * FROM products WHERE quantity < 5");
                     borderWidth:1
                 }]
             }
-        });
+        });*/
+
+<script>
+
+const data = {
+labels: ['Products','Categories','Low Stock'],
+datasets: [{
+label: 'Inventory Statistics',
+data: [10,5,2]
+}]
+};
+
+new Chart(document.getElementById('inventoryChart'),{
+type:'bar',
+data:data
+});
+
     </script>
 </head>
 <body>
@@ -94,6 +111,7 @@ $low_stock = $conn->query("SELECT * FROM products WHERE quantity < 5");
                 </div>
             </div>
         </div>
+        <?php include 'includes/footer.php'; ?>
     </div>
 
 </body>

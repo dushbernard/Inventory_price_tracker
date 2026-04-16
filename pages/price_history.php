@@ -46,6 +46,7 @@ $sql = "SELECT products.product_name,
                 </table>
             </div>
         </div>
+        <?php include '../includes/footer.php'; ?>
     </div>
 </body>
 </html>

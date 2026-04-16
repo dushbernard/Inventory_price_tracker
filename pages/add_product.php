@@ -72,6 +72,7 @@ if(isset($_POST['submit'])) {
     </form>
             </div>
         </div>
+        <?php include '../includes/footer.php'; ?>
     </div>
 </body>
 </html>

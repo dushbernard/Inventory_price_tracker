@@ -1,5 +1,9 @@
 
 <?php
+$limit = 5;
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$start = ($page - 1) * $limit;
+
 include '../includes/db.php';
 include '../includes/auth.php';
 
@@ -9,11 +13,7 @@ if(isset($_GET['search'])){
 }
 
 // Use prepared statement to prevent SQL injection
-$stmt = $conn->prepare("SELECT products.*, categories.name AS category
- FROM products
-  LEFT JOIN categories
-   ON products.category_id = categories.id
-    WHERE products.product_name LIKE ?");
+$stmt = $conn->prepare("SELECT * FROM products LIMIT $start, $limit");
 $search_param = "%$search%";
 $stmt->bind_param('s', $search_param);
 $stmt->execute();
@@ -65,7 +65,7 @@ $result = $stmt->get_result();
             <td><?php echo $row['price']; ?></td>
             <td><?php echo $row['quantity']; ?></td>
             <td>
-                <a class="btn-action btn-update" href='update_price.php?id=<?php echo $row['id']; ?>'>Update</a>
+                <a href="edit_product.php?id=<?php echo $row['id']; ?>">Edit</a>
                 <a class="btn-action btn-delete" href='delete_product.php?id=<?php echo $row['id']; ?>' onclick='return confirm("Are you sure you want to delete this product?")'>Delete</a>
             </td>
         </tr>
@@ -77,8 +77,18 @@ $result = $stmt->get_result();
 
     ?>
 </table>
+<?php
+$total = $conn->query("SELECT COUNT(*) AS total FROM products WHERE product_name LIKE '$search_param'")->fetch_assoc()['total'];
+$data = $total -> fetch_assoc();
+$pages = ceil($data['$total'] / $limit);
+
+for($i = 1; $i <= $pages; $i++) {
+    echo "<a href='view_products.php?page=$i&search=$search'>$i</a> ";
+}
+?>
         </div>
     </div>
+    <?php include '../includes/footer.php'; ?>
     </div>
 </body>
 </html>
